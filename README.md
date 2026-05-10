@@ -1,56 +1,127 @@
-# Welcome to your Expo app 👋
+# Login UI 🔐
 
-This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
+A cross-platform login interface built with Expo and React Native. This project demonstrates a modern, responsive login screen UI that works seamlessly on iOS, Android, and web.
 
-## Get started
+## Features
 
-1. Install dependencies
+- **Cross-platform**: Runs on iOS, Android, and web using Expo
+- **TypeScript**: Fully typed with TypeScript for better development experience
+- **Modern UI**: Built with React Native and includes glass effect styling
+- **Responsive Design**: Adapts to different screen sizes and orientations
+- **File-based Routing**: Uses Expo Router for intuitive navigation
+- **Smooth Animations**: Powered by React Native Reanimated for fluid transitions
+
+## Screenshot
+
+![Login UI Screenshot](./assets/images/login-ui-screenshot.png)
+
+## Tech Stack
+
+- **Framework**: [Expo](https://expo.dev) ~55.0
+- **Language**: [TypeScript](https://www.typescriptlang.org/) ~5.9
+- **Runtime**: React 19.2, React Native 0.83
+- **Navigation**: [Expo Router](https://docs.expo.dev/router/introduction/) ~55.0
+- **Animations**: [React Native Reanimated](https://docs.swmansion.com/react-native-reanimated/) 4.2
+- **UI Effects**: [Expo Glass Effect](https://docs.expo.dev/modules/expo-glass-effect/)
+
+## Getting Started
+
+### Prerequisites
+
+- Node.js and npm
+- Expo CLI (installed via npm)
+- Optional: Xcode (for iOS) or Android Studio (for Android)
+
+### Installation
+
+1. Install dependencies:
 
    ```bash
    npm install
    ```
 
-2. Start the app
+2. Start the development server:
 
    ```bash
-   npx expo start
+   npm start
    ```
 
-In the output, you'll find options to open the app in a
+### Running the App
 
-- [development build](https://docs.expo.dev/develop/development-builds/introduction/)
-- [Android emulator](https://docs.expo.dev/workflow/android-studio-emulator/)
-- [iOS simulator](https://docs.expo.dev/workflow/ios-simulator/)
-- [Expo Go](https://expo.dev/go), a limited sandbox for trying out app development with Expo
+After starting the dev server, you can run the app on:
 
-You can start developing by editing the files inside the **app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
+- **iOS Simulator**: Press `i` in the terminal
+- **Android Emulator**: Press `a` in the terminal
+- **Web**: Press `w` in the terminal
+- **Expo Go**: Scan the QR code with the [Expo Go](https://expo.dev/go) app
 
-## Get a fresh project
-
-When you're ready, run:
+Or use the provided npm scripts:
 
 ```bash
-npm run reset-project
+npm run ios      # iOS simulator
+npm run android  # Android emulator
+npm run web      # Web browser
 ```
 
-This command will move the starter code to the **app-example** directory and create a blank **app** directory where you can start developing.
+## Project Structure
 
-### Other setup steps
+```
+src/
+├── app/
+│   ├── _layout.tsx    # Root layout and navigation setup
+│   └── index.tsx      # Home/login screen
+assets/
+├── images/            # App images and icons
+└── expo.icon/         # Icon assets
+```
 
-- To set up ESLint for linting, run `npx expo lint`, or follow our guide on ["Using ESLint and Prettier"](https://docs.expo.dev/guides/using-eslint/)
-- If you'd like to set up unit testing, follow our guide on ["Unit Testing with Jest"](https://docs.expo.dev/develop/unit-testing/)
-- Learn more about the TypeScript setup in this template in our guide on ["Using TypeScript"](https://docs.expo.dev/guides/typescript/)
+## Available Scripts
 
-## Learn more
+- `npm start` - Start the development server
+- `npm run android` - Start on Android emulator
+- `npm run ios` - Start on iOS simulator
+- `npm run web` - Start on web
+- `npm run reset-project` - Reset project to clean state
+- `npm run lint` - Run ESLint
 
-To learn more about developing your project with Expo, look at the following resources:
+## Development
 
-- [Expo documentation](https://docs.expo.dev/): Learn fundamentals, or go into advanced topics with our [guides](https://docs.expo.dev/guides).
-- [Learn Expo tutorial](https://docs.expo.dev/tutorial/introduction/): Follow a step-by-step tutorial where you'll create a project that runs on Android, iOS, and the web.
+### TypeScript
 
-## Join the community
+This project is fully typed with TypeScript. Configuration is in [`tsconfig.json`](tsconfig.json).
 
-Join our community of developers creating universal apps.
+### Styling
 
-- [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
-- [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
+Use React Native's built-in styles and Expo's Glass Effect module for modern UI components. The app is configured with portrait orientation by default.
+
+### Navigation
+
+File-based routing with Expo Router. All routes are automatically generated from files in the `src/app/` directory.
+
+## Building for Production
+
+### iOS
+```bash
+npm run ios -- --configuration Release
+```
+
+### Android
+```bash
+npm run android -- --configuration Release
+```
+
+### Web
+```bash
+npm run web
+```
+
+## Resources
+
+- [Expo Documentation](https://docs.expo.dev/)
+- [React Native Documentation](https://reactnative.dev/)
+- [Expo Router Guide](https://docs.expo.dev/router/introduction/)
+- [React Native Reanimated](https://docs.swmansion.com/react-native-reanimated/)
+
+## License
+
+This project is private and for educational purposes.

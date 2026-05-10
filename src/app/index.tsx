@@ -1,98 +1,166 @@
-import * as Device from 'expo-device';
-import { Platform, StyleSheet } from 'react-native';
-import { SafeAreaView } from 'react-native-safe-area-context';
+import { useState } from "react";
+import { Text, View, StyleSheet, Image, TextInput, Button, Pressable } from "react-native";
+import { SafeAreaView } from "react-native-safe-area-context";
 
-import { AnimatedIcon } from '@/components/animated-icon';
-import { HintRow } from '@/components/hint-row';
-import { ThemedText } from '@/components/themed-text';
-import { ThemedView } from '@/components/themed-view';
-import { WebBadge } from '@/components/web-badge';
-import { BottomTabInset, MaxContentWidth, Spacing } from '@/constants/theme';
+export default function Index() {
+  const [email, setEmail] = useState("");
+  const [password, setPassword] = useState("");
 
-function getDevMenuHint() {
-  if (Platform.OS === 'web') {
-    return <ThemedText type="small">use browser devtools</ThemedText>;
-  }
-  if (Device.isDevice) {
-    return (
-      <ThemedText type="small">
-        shake device or press <ThemedText type="code">m</ThemedText> in terminal
-      </ThemedText>
-    );
-  }
-  const shortcut = Platform.OS === 'android' ? 'cmd+m (or ctrl+m)' : 'cmd+d';
   return (
-    <ThemedText type="small">
-      press <ThemedText type="code">{shortcut}</ThemedText>
-    </ThemedText>
-  );
-}
+    <SafeAreaView style={styles.container}>
+      <Image
+        source={require("@/assets/images/logo.png")}
+        style={{
+          width: 100,
+          height: 100
+        }}
+      />
+      <Text style={styles.heading}>
+        Sign In
+      </Text>
+      <Text style={styles.subheading}>
+        Let's experience the joy of telecare AI.
+      </Text>
+      <Text style={styles.label}>Email Address</Text>
+      <View style={styles.inputBox}>
+        <Image
+          style={{
+            width: 20,
+            height: 20
+          }}
+          source={require("@/assets/images/message.png")}
+        />
+        <TextInput
+          placeholder="Enter your email..."
+          placeholderTextColor={"#717471"}
+          value={email}
+          onChangeText={setEmail}
+          style={styles.textInput}
 
-export default function HomeScreen() {
-  return (
-    <ThemedView style={styles.container}>
-      <SafeAreaView style={styles.safeArea}>
-        <ThemedView style={styles.heroSection}>
-          <AnimatedIcon />
-          <ThemedText type="title" style={styles.title}>
-            Welcome to&nbsp;Expo
-          </ThemedText>
-        </ThemedView>
-
-        <ThemedText type="code" style={styles.code}>
-          get started
-        </ThemedText>
-
-        <ThemedView type="backgroundElement" style={styles.stepContainer}>
-          <HintRow
-            title="Try editing"
-            hint={<ThemedText type="code">src/app/index.tsx</ThemedText>}
+        />
+      </View>
+      <Text style={styles.label}>Password</Text>
+      <View style={styles.inputBox1}>
+        <View style={{
+          flexDirection: "row",
+          alignItems: "center"
+        }}>
+          <Image
+            style={{
+              width: 20,
+              height: 20
+            }}
+            source={require("@/assets/images/lock-keyhole.png")}
           />
-          <HintRow title="Dev tools" hint={getDevMenuHint()} />
-          <HintRow
-            title="Fresh start"
-            hint={<ThemedText type="code">npm run reset-project</ThemedText>}
-          />
-        </ThemedView>
+          <TextInput
+            placeholder="Enter your password..."
+            placeholderTextColor={"#717471"}
+            secureTextEntry={true}
+            autoCorrect={false}
+            value={password}
+            onChangeText={setPassword}
+            style={styles.textInput}
 
-        {Platform.OS === 'web' && <WebBadge />}
-      </SafeAreaView>
-    </ThemedView>
+          />
+        </View>
+        <Image
+          style={{
+            width: 20,
+            height: 20,
+            opacity: 0.5
+          }}
+          source={require("@/assets/images/eye-off.png")}
+        />
+      </View>
+
+      <Pressable style={{
+        flexDirection: "row",
+        alignItems: "center",
+        justifyContent: "center",
+        gap: 10,
+        width: "100%",
+        elevation: 2,
+        backgroundColor: "#85CC17",
+        borderRadius: 15,
+        padding: 15,
+        marginTop: 20
+      }}>
+        <Text style={[styles.textInput, {color: "#fff"}]}>Sign In</Text>
+        <Image 
+          style={{
+            width: 20,
+            height: 20,
+          }}
+          source={require("@/assets/images/move-right.png")}
+        />
+      </Pressable>
+
+      <Image
+        style={{
+          marginTop: 20
+        }} 
+        source={require("@/assets/images/social_icons.png")}
+      />
+
+      <View>
+        <Text style={{
+          marginTop: 20,
+          fontWeight: "bold",
+          fontSize: 16,
+          marginBottom: 10
+        }}>Don't have an account? <Text style={{color: "#85CC17", textDecorationLine: "underline"}}>Sign Up</Text></Text>
+      </View>
+      <Text style={{color: "#85CC17", textDecorationLine: "underline", fontSize: 16}}>Forgot your password?</Text>
+    </SafeAreaView>
   );
 }
 
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    justifyContent: 'center',
-    flexDirection: 'row',
+    alignItems: "center",
+    backgroundColor: "#F6F6F6",
+    padding: 30
   },
-  safeArea: {
-    flex: 1,
-    paddingHorizontal: Spacing.four,
-    alignItems: 'center',
-    gap: Spacing.three,
-    paddingBottom: BottomTabInset + Spacing.three,
-    maxWidth: MaxContentWidth,
+  heading: {
+    fontWeight: "bold",
+    fontSize: 40,
+    marginTop: 20
   },
-  heroSection: {
-    alignItems: 'center',
-    justifyContent: 'center',
-    flex: 1,
-    paddingHorizontal: Spacing.four,
-    gap: Spacing.four,
+  subheading: {
+    fontSize: 18,
+    color: "#717471"
   },
-  title: {
-    textAlign: 'center',
+  inputBox: {
+    flexDirection: "row",
+    alignItems: "center",
+    // justifyContent: "space-between",
+    width: "100%",
+    elevation: 2,
+    backgroundColor: "#fff",
+    borderRadius: 15,
+    padding: 10
   },
-  code: {
-    textTransform: 'uppercase',
+  inputBox1: {
+    flexDirection: "row",
+    alignItems: "center",
+    justifyContent: "space-between",
+    width: "100%",
+    elevation: 2,
+    backgroundColor: "#fff",
+    borderRadius: 15,
+    padding: 10
   },
-  stepContainer: {
-    gap: Spacing.three,
-    alignSelf: 'stretch',
-    paddingHorizontal: Spacing.three,
-    paddingVertical: Spacing.four,
-    borderRadius: Spacing.four,
+  label: {
+    alignSelf: "flex-start",
+    marginTop: 30,
+    marginBottom: 5,
+    fontSize: 18,
+    fontWeight: "bold"
   },
+  textInput: {
+    fontWeight: "bold",
+    fontSize: 18,
+
+  }
 });
